@@ -61,7 +61,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:0 18px 26px}
  <a href="en.html" style="color:white;border:1px solid #ffffff80;border-radius:6px;padding:5px 12px;text-decoration:none;display:inline-block;margin:6px 18px" onclick="localStorage.setItem('basirah-lang','en')">English | EN</a><nav id="tabs" role="tablist"></nav>
 </header>
 <div class="demo">نموذج أولي: أهداف الخطة التشغيلية 2026 وأرقامها منقولة من وثيقة الجامعة، أما الإشارات والتوقعات فتجريبية.</div>
-<main id="view"></main>
+<main id="view"></main><section class="card" id="live-scan" style="max-width:890px;margin:16px auto;padding:16px"><h2>الرصد الاستشرافي الحي بالذكاء الاصطناعي</h2><p class="sub">تحليل آلي يتطلب مراجعة بشرية قبل اتخاذ القرار</p><label for="scan-topic">موضوع أو اتجاه ناشئ</label><input id="scan-topic" maxlength="400" value="مستقبل التعليم العالي والتقنيات الناشئة في السعودية" style="display:block;width:100%;box-sizing:border-box;padding:9px;border:1px solid var(--ln);border-radius:6px;background:var(--sf);color:var(--ink);font:inherit"><button class="btn" id="scan-start">بدء الرصد الحي</button><p id="scan-status" role="status" class="sub"></p><div id="scan-result" style="white-space:pre-wrap;overflow-wrap:anywhere"></div><div id="scan-sources"></div></section>
 <footer>جامعة الملك خالد · إدارة الاستراتيجية والمبادرات</footer>
 <script>
 const D=[["تقني","#00667D"],["اجتماعي","#765C9B"],["اقتصادي","#D0B38B"],["بيئي","#337359"],["تنظيمي","#808080"]];
@@ -132,5 +132,5 @@ document.addEventListener('input',e=>{const i=e.target.dataset.ix;if(i==null)ret
  const bad=x[2]?x[1]>v:x[1]<v;c.textContent=bad?'يستدعي التنبيه':'ضمن الحد';c.style.color=bad?'var(--red)':'var(--g8)'});
 go(0);
 </script>
-</body>
+<script>(()=>{const L=["الرصد الاستشرافي الحي بالذكاء الاصطناعي", "موضوع أو اتجاه ناشئ", "بدء الرصد الحي", "جارٍ البحث في المصادر العامة…", "تعذر الرصد: ", "المصادر المسترجعة عبر Google Search", "تحليل آلي يتطلب مراجعة بشرية قبل اتخاذ القرار", "مستقبل التعليم العالي والتقنيات الناشئة في السعودية"],btn=document.getElementById('scan-start'),status=document.getElementById('scan-status'),out=document.getElementById('scan-result'),sources=document.getElementById('scan-sources');btn.addEventListener('click',async()=>{btn.disabled=true;status.textContent=L[3];out.textContent='';sources.replaceChildren();try{const r=await fetch('/api/foresight',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:"ar",topic:document.getElementById('scan-topic').value})});const j=await r.json();if(!r.ok)throw Error(j.error||r.status);out.textContent=j.text;status.textContent=new Date(j.at).toLocaleString()+' · '+j.model;const heading=document.createElement('h2');heading.textContent=L[5];sources.append(heading);for(const x of j.sources){const a=document.createElement('a');a.href=x.url;a.textContent=x.title;a.target='_blank';a.rel='noopener noreferrer';a.style.display='block';a.style.color='var(--g8)';sources.append(a)}}catch(e){status.textContent=L[4]+e.message}finally{btn.disabled=false}})})();</script></body>
 </html>
